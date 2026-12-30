@@ -1,0 +1,12 @@
+{% load wagtailcore_tags %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ page.seo_title|default:page.title }}</title>
+<meta name="description" content="{{ page.search_description }}">
+</head>
+<body>
+<h1>{{ page.title }}</h1>
+{% if page.content %}{% include_block page.content %}{% elif page.text %}<pre>{{ page.text }}</pre>{% elif page.body.stream_block %}{% include_block page.body %}{% elif page.body %}{{ page.body|richtext }}{% endif %}
+</body>
+</html>

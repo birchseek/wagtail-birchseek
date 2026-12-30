@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wagtail-birchseek"
+dynamic = ["version"]
+description = "Saves SEO articles from BirchSeek as Wagtail pages, with images, tags, SEO fields and structured data. Needs a paid BirchSeek plan."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "BirchSeek", email = "contact@birchseek.com" }]
+keywords = ["wagtail", "django", "seo", "blog", "webhook", "cms", "articles", "structured data"]
+requires-python = ">=3.10"
+dependencies = ["Django>=5.2", "wagtail>=7.4"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
+    "Framework :: Wagtail",
+    "Framework :: Wagtail :: 7",
+    "Framework :: Wagtail :: 8",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content :: Content Management System",
+]
+
+[project.urls]
+Homepage = "https://birchseek.com"
+Documentation = "https://github.com/birchseek/wagtail-birchseek#readme"
+Source = "https://github.com/birchseek/wagtail-birchseek"
+Issues = "https://github.com/birchseek/wagtail-birchseek/issues"
+Changelog = "https://github.com/birchseek/wagtail-birchseek/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/wagtail_birchseek/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "CHANGELOG.md"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DJ", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+files = ["src/wagtail_birchseek/receiver"]
+strict = true
+disallow_subclassing_any = false
+disallow_untyped_decorators = false
+warn_return_any = false
+
+[[tool.mypy.overrides]]
+module = ["django.*"]
+ignore_missing_imports = true

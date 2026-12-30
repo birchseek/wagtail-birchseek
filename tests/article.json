@@ -1,0 +1,153 @@
+{
+  "event": "article.published",
+  "article": {
+    "id": "0197f9c8-1a2b-7d4e-8f3c-5b6a7c8d9e0f",
+    "title": "How to choose a reporting tool",
+    "slug": "how-to-choose-a-reporting-tool",
+    "tags": [
+      "reporting",
+      "buying guides"
+    ],
+    "publish_date": "2026-12-27",
+    "published_at": "2026-12-27T09:30:00.000Z",
+    "excerpt": "A team that picks a tool by its feature list often changes it within a year.",
+    "keyword": "how to choose a reporting tool",
+    "locale": "en-US",
+    "author": "Jane Editor",
+    "markdown": "# How to choose a reporting tool\n\nA team that picks a tool by its feature list often changes it within a year. This sample article has each part that a real one can have.\n\n## How to compare the options\n\nWrite down the three tasks you do each week. Then try each one in every tool, and note the time.\n\n![A draft on its way to a website](https://api.birchseek.com/m/0O99SoWLnHsLxoVHg3udv0SzhDc4wsIP.webp)\n\n| Task | Tool A | Tool B |\n| --- | --- | --- |\n| Import a file | 2 minutes | 5 minutes |\n| Share a report | 1 minute | 1 minute |\n\n> Test with your own data. A demo data set hides the slow parts.\n\n- Ask who owns the data.\n- Ask how you export it.\n\n## Watch a walkthrough\n\n<iframe src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\" title=\"A walkthrough\" loading=\"lazy\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n\n## Sources\n\n1. The example domain is reserved for documentation - [IANA](https://www.iana.org/help/example-domains)\n",
+    "html": "<h1>How to choose a reporting tool</h1>\n<p>A team that picks a tool by its feature list often changes it within a year. This sample article has each part that a real one can have.</p>\n<h2>How to compare the options</h2>\n<p>Write down the three tasks you do each week. Then try each one in every tool, and note the time.</p>\n<p><img src=\"https://api.birchseek.com/m/0O99SoWLnHsLxoVHg3udv0SzhDc4wsIP.webp\" alt=\"A draft on its way to a website\" /></p>\n<table><thead><tr><th>Task</th><th>Tool A</th><th>Tool B</th></tr></thead><tbody>\n<tr><td>Import a file</td><td>2 minutes</td><td>5 minutes</td></tr>\n<tr><td>Share a report</td><td>1 minute</td><td>1 minute</td></tr>\n</tbody></table>\n<blockquote>\n<p>Test with your own data. A demo data set hides the slow parts.</p>\n</blockquote>\n<ul>\n<li>Ask who owns the data.</li>\n<li>Ask how you export it.</li>\n</ul>\n<h2>Watch a walkthrough</h2>\n<iframe src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\" title=\"A walkthrough\" loading=\"lazy\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n<h2>Sources</h2>\n<ol>\n<li>The example domain is reserved for documentation - <a href=\"https://www.iana.org/help/example-domains\">IANA</a></li>\n</ol>\n",
+    "meta": {
+      "title": "How to choose a reporting tool: a test you can do in a day",
+      "description": "Compare reporting tools with the tasks you do each week, not with a feature list."
+    },
+    "frontmatter": {
+      "title": "How to choose a reporting tool",
+      "description": "Compare reporting tools with the tasks you do each week, not with a feature list.",
+      "publish_date": "2026-12-27",
+      "tags": [
+        "reporting",
+        "buying guides"
+      ],
+      "faq": [
+        {
+          "question": "How long does a trial need?",
+          "answer": "Two weeks shows most of the weekly tasks."
+        }
+      ],
+      "author": "Jane Editor",
+      "image": "https://api.birchseek.com/m/0On0lq_bUrblDmLSrFFKllrDqKKrPHBg.webp",
+      "image_alt": "A person checks a claim against its source page",
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://example.com/#article",
+            "headline": "How to choose a reporting tool",
+            "description": "Compare reporting tools with the tasks you do each week, not with a feature list.",
+            "datePublished": "2026-12-27",
+            "author": {
+              "@type": "Person",
+              "name": "Jane Editor"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://example.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How long does a trial need?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Two weeks shows most of the weekly tasks."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "schema_json": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https://example.com/#article\",\"headline\":\"How to choose a reporting tool\",\"description\":\"Compare reporting tools with the tasks you do each week, not with a feature list.\",\"datePublished\":\"2026-12-27\",\"author\":{\"@type\":\"Person\",\"name\":\"Jane Editor\"}},{\"@type\":\"FAQPage\",\"@id\":\"https://example.com/#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How long does a trial need?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Two weeks shows most of the weekly tasks.\"}}]}]}"
+    },
+    "citations": [
+      {
+        "claim_text": "The example domain is reserved for documentation",
+        "claim_type": "fact",
+        "source_url": "https://www.iana.org/help/example-domains",
+        "source_title": "IANA",
+        "source_quote": null,
+        "verification_status": "verified",
+        "verification_method": "substring"
+      }
+    ],
+    "faq": [
+      {
+        "question": "How long does a trial need?",
+        "answer": "Two weeks shows most of the weekly tasks."
+      }
+    ],
+    "featured_image": {
+      "slot": 0,
+      "url": "https://api.birchseek.com/m/0On0lq_bUrblDmLSrFFKllrDqKKrPHBg.webp",
+      "alt": "A person checks a claim against its source page",
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "sha256": "e1b82812f1204a2e8be4cc7cef4a39e8d6aaad36761cdfc461b13e9b6bbc11d6",
+      "anchor_heading": null
+    },
+    "images": [
+      {
+        "slot": 1,
+        "url": "https://api.birchseek.com/m/0O99SoWLnHsLxoVHg3udv0SzhDc4wsIP.webp",
+        "alt": "A draft on its way to a website",
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "sha256": "a000a69f4aa5f8882b78e6df6336c18acfd3b4551474a1ea417347aac2ea4cb9",
+        "anchor_heading": "How to compare the options"
+      }
+    ],
+    "video": {
+      "video_id": "dQw4w9WgXcQ",
+      "title": "A walkthrough",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "embed_url": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
+      "anchor_heading": "Watch a walkthrough"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://example.com/#article",
+          "headline": "How to choose a reporting tool",
+          "description": "Compare reporting tools with the tasks you do each week, not with a feature list.",
+          "datePublished": "2026-12-27",
+          "author": {
+            "@type": "Person",
+            "name": "Jane Editor"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://example.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How long does a trial need?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Two weeks shows most of the weekly tasks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "site": {
+    "id": "0197f9c8-0000-7000-8000-000000000001",
+    "url": "https://example.com"
+  }
+}

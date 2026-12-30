@@ -1,0 +1,9 @@
+.venv/
+.DS_Store
+__pycache__/
+dist/
+db.sqlite3
+media/
+.mypy_cache/
+.ruff_cache/
+uv.lock

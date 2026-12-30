@@ -1,0 +1,12 @@
+{% with self.instance.last_delivery as delivery %}
+    {% if not delivery %}
+        <p>No article received yet.</p>
+    {% elif delivery.error %}
+        <p>{{ delivery.received_at }}: "{{ delivery.title }}" failed. {{ delivery.error }}</p>
+    {% else %}
+        <p>
+            {{ delivery.received_at }}: <a href="{% url 'wagtailadmin_pages:edit' delivery.answer.id %}">{{ delivery.title }}</a>,
+            {% if delivery.answer.status == "published" %}published{% else %}saved as a draft{% endif %}.
+        </p>
+    {% endif %}
+{% endwith %}

@@ -1,0 +1,61 @@
+name: Test
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}, Django ${{ matrix.django }}, Wagtail ${{ matrix.wagtail }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.10", django: "5.2", wagtail: "7.4" }
+          - { python: "3.12", django: "6.0", wagtail: "8.0" }
+          - { python: "3.14", django: "6.1", wagtail: "8.1" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: birchseek/integrations
+          path: integrations
+          sparse-checkout: |
+            tools
+            fixtures
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install . "django==${{ matrix.django }}.*" "wagtail==${{ matrix.wagtail }}.*"
+      - run: python -W error::DeprecationWarning:wagtail_birchseek manage.py test
+      - run: python manage.py makemigrations --check --dry-run
+      - name: Send events to a new Wagtail site
+        run: tests/install/wagtail.sh integrations
+      - name: Send events to a Django site without Wagtail
+        run: |
+          python -m venv /tmp/plain
+          /tmp/plain/bin/pip install "django==${{ matrix.django }}.*"
+          /tmp/plain/bin/pip install --no-deps .
+          PATH="/tmp/plain/bin:$PATH" tests/install/django.sh integrations
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -e . ruff mypy build twine
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: python -m build && twine check --strict dist/*
