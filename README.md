@@ -24,8 +24,12 @@ INSTALLED_APPS = [
 ]
 BIRCHSEEK = {"PAGE_MODEL": "blog.BlogPage"}
 
-# urls.py, before wagtail_urls
-(path("birchseek/", include("wagtail_birchseek.urls")),)
+# urls.py
+urlpatterns = [
+    # ...
+    path("birchseek/", include("wagtail_birchseek.urls")),
+    path("", include(wagtail_urls)),  # stays last
+]
 ```
 
 Run `python manage.py migrate`. `python manage.py check` names what is missing.
@@ -133,7 +137,14 @@ class BirchSeekView(ReceiverView):
 
 
 # urls.py
-(path("birchseek/deliver/", BirchSeekView.as_view()),)
+from django.urls import path
+
+from .views import BirchSeekView
+
+urlpatterns = [
+    # ...
+    path("birchseek/deliver/", BirchSeekView.as_view()),
+]
 ```
 
 - `Article` also has `markdown`, `excerpt`, `seo_title`, `seo_description`, `keyword`, `locale`, `author`, `tags`,
