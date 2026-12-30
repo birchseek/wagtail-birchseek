@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Makes a new site with `wagtail start`, follows the README, and sends it the events of birchseek/integrations.
-# Usage: wagtail.sh <folder of birchseek/integrations>
+# Usage: [PORT=8000] wagtail.sh <folder of birchseek/integrations>
 set -euo pipefail
+port=${PORT:-8000}
 integrations=$(realpath "$1")
 here=$(dirname "$(realpath "$0")")
 cd "$(mktemp -d)"
@@ -27,18 +28,18 @@ python manage.py makemigrations blog
 python manage.py makemigrations --check
 python manage.py migrate --verbosity 0
 python manage.py check
-python manage.py runserver --noreload 8000 > server.log 2>&1 &
+python manage.py runserver --noreload $port > server.log 2>&1 &
 trap 'kill %1' EXIT
-curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8000/
+curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:$port/
 
 for publish in False True; do
   python manage.py shell --verbosity 0 -c "
 from wagtail.models import Page, Site
 from wagtail_birchseek.models import BirchSeekSettings
-Site.objects.update(hostname='127.0.0.1', port=8000)
+Site.objects.update(hostname='127.0.0.1', port=$port)
 BirchSeekSettings.objects.update_or_create(site=Site.objects.get(), defaults={
     'secret': 'whsec_test', 'parent': Site.objects.get().root_page, 'publish': $publish})
 "
-  node "$integrations/tools/deliver.mjs" --url http://127.0.0.1:8000/birchseek/deliver/ --secret whsec_test --suite ||
+  node "$integrations/tools/deliver.mjs" --url http://127.0.0.1:$port/birchseek/deliver/ --secret whsec_test --suite ||
     { tail -n 60 server.log; exit 1; }
 done

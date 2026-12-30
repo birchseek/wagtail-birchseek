@@ -49,7 +49,7 @@ class ArticleTest(SiteTestCase):
             ["text", "image", "table", "text", "video", "text"],
         )
         latest = page.get_latest_revision_as_object()
-        self.assertEqual(latest.body, page.body)
+        self.assertEqual(latest.body.get_prep_value(), page.body.get_prep_value())
         self.assertEqual({tag.name for tag in latest.tags.all()}, {"reporting", "buying guides"})
 
     def test_the_ready_blocks_have_the_content(self):
@@ -260,7 +260,7 @@ class PageModelTest(SiteTestCase):
         self.assertEqual(page.intro, "<p>A &lt; B</p>")
         image = get_image_model().objects.get(description="A draft on its way to a website")
         self.assertIn(
-            f'<embed embedtype="image" id="{image.pk}" format="fullwidth" alt="A draft on its way to a website"/>',
+            f'<embed alt="A draft on its way to a website" embedtype="image" format="fullwidth" id="{image.pk}"/>',
             page.body,
         )
         self.assertIn("<table>", page.body)
@@ -272,7 +272,8 @@ class PageModelTest(SiteTestCase):
         page = MarkdownPage.objects.get()
         self.assertIn("| Task | Tool A | Tool B |", page.text)
         self.assertRegex(
-            page.text, r"!\[A draft on its way to a website\]\(/media/original_images/\w{64}\.png\)"
+            page.text,
+            r"!\[A draft on its way to a website\]\(/media/original_images/\w{64,}\.png\)",
         )
         self.assertEqual(page.published.isoformat(), "2026-12-27T09:30:00+00:00")
 

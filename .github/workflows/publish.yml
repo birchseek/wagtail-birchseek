@@ -1,0 +1,37 @@
+# Publishes the package when its version is not on PyPI yet: raise the version in
+# src/wagtail_birchseek/__init__.py and push. PyPI trusts this workflow file and the environment "pypi"
+# (trusted publishing), so there is no token to renew. When one of them gets another name, change the
+# publisher on pypi.org too.
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/wagtail_birchseek/__init__.py"]
+
+concurrency: publish
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install build && python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
