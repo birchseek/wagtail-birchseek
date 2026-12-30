@@ -11,8 +11,8 @@ from .receiver import Article, ImageFile, download_image, is_birchseek_image
 
 logger = logging.getLogger("birchseek")
 
-# BirchSeek waits 30 seconds for the answer.
-TOTAL_SECONDS = 20
+# BirchSeek waits 30 seconds for the answer, and the last download can start at the end of this time.
+TOTAL_SECONDS = 15
 
 
 class ImageLibrary:
