@@ -10,7 +10,10 @@ on:
     branches: [main]
     paths: ["src/wagtail_birchseek/__init__.py"]
 
-concurrency: publish
+concurrency:
+  # Each run waits for its turn. A newer push cancels no run on main.
+  group: publish
+  queue: max
 
 permissions:
   contents: read
